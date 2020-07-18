@@ -21,5 +21,5 @@ Once all dependencies have been installed, you can install Panoramic by followin
 `$ conda activate snakemake-panoramic`
 ## Configuration for HPC clusters
 If you're planning to run Panoramic on an HPC cluster (highly recommended), you'll have to make some configurations. Panoramic was tested on a PBS-Pro queue, but should be able to use any queuing system. To configure for your system, you'll need to make some edits to the qsub script found under `Panoramic/util/pbs_qsub_snakemake_wrapper.py`. Also see the [Cluster Execution section](https://snakemake.readthedocs.io/en/v5.1.4/executable.html#cluster-execution) in the Snakemake documentation for more details and examples.
-### Testing you installation
+## Testing you installation
 To make sure everything works, it is highly recommended that you first try running the [test data set](???) before running your own data.
