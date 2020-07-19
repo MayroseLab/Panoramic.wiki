@@ -13,7 +13,7 @@ Both Panoramic pipelines accept samples (genomes) of three types, or quality lev
 * **Low-quality (LQ)** - these usually constitute the bulk of samples when constructing a pan-genome. However, you can still have no LQ samples. Such samples do not have available assemblies or annotations, and the only available data are sequencing reads. Such samples will be assembled and annotated by Panoramic. Currently, panoramic expects a single paired-end (PE) Illumina library. The required sequencing depth depends on the analyzed organism and how difficult the genome is to assemble. For most eukaryotes, you'll need > x15 coverage to get a reasonable assembly.
 ### Sample inputs
 All genomic, transcriptomic and proteomic sequences for reference and HQ samples should be provided as FASTA files. Genome annotations should be provided as GFF3 files. A few things to note:
-* Make sure GFF3 files do **not** contain a FASTA section and that genes are made of features of types gene, mRNA, exon, and CDS (3_UTR and 5_UTR are optional). It's OK if other types of features are also present.
+* Make sure GFF3 files do **not** contain a FASTA section and that genes are made of features of types gene, mRNA, exon, and CDS (five_prime_UTR and three_prime_UTR are optional). It's OK if other types of features are also present.
 * Make sure chromosome names match between FASTA and GFF3 files. Common issues: "chr1" vs. "1", "chr1" vs. "Chr1" etc.
 * Make sure transcript and protein names in the FASTA files are identifiable from the GFF3 files. They should be given in the ID, Name, or other attribute, usually of mRNA features.
 ### Annotation evidence
