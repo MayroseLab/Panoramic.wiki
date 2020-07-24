@@ -84,4 +84,4 @@ job_script="/path/to/Panoramic/util/jobscript.sh"
 snakemake -s $snakefile --configfile conf_test_map_to_pan.yml --cluster "python $qsub_script" --latency-wait 60 --use-conda -p -j 400 --jobscript "$job_script" >out 2>err
 ```
 And the whole process can be started by running `qsub Panoramic.sh`
-### Resuming failed runs
+### Monitoring and resuming failed runs
