@@ -48,13 +48,40 @@ Once the three configuration files are ready, you can run the pipeline of your c
 Start by activating the Panoramic Conda environment:  
 `conda activate snakemake-panoramic`  
 Then run the pipeline using the command:  
-`snakemake -s </path/to/pipeline.snakefile> --configfile </path/to/main_conf.yml> --use-conda -p`  
+`snakemake -s </path/to/pipeline.snakefile> --configfile </path/to/main_conf.yml> --use-conda -p -j <number of CPUs>`  
 Snakefiles can be found at `map_to_pan/PGC_map_to_pan.snakefile` and `de_novo/PGC_de_novo.snakefile`.  
 Note that you may use any (Snakemake CLI)[https://snakemake.readthedocs.io/en/stable/executing/cli.html] option. Two very useful ones are:  
 * `-n` - perform a "dry run" - commands will be printed to the screen but nothing will be run. This is recommended before starting the actual run, to make sure you're running the intended procedure and detect any issues with the run.
 * `-k` - keep running the pipeline as far as possible, even if certain jobs fails.
 
 Since complete pipeline runs can take hours to days, it is recommended that you run in the background and redirect STDOUT andSTDERR to files:  
-`snakemake -s </path/to/pipeline.snakefile> --configfile </path/to/main_conf.yml> --use-conda -p >out 2>err &`
+`snakemake -s </path/to/pipeline.snakefile> --configfile </path/to/main_conf.yml> --use-conda -p -j <number of CPUs> >out 2>err &`
 ### Running on HPC clusters
+Constructing a pan-genome for eukaryotes with large genomes would usually require the usage of HPC clusters with a queueing system such as SGE, PBS, TORQUE or other. Panoramic (and Snakemake) can make efficient use of HPC clusters, but you'll need to make some preparations the first time you use it and change the command a bit.  
+The interaction with the queue system is achieved through a wrapper script that sends jobs to queue. For example, with a PBS-Pro queue, the script can be found at `pbs_qsub_snakemake_wrapper.py`. You should be able to generate a script that fits your system based on this script. Further information and help can be found (here)[https://snakemake.readthedocs.io/en/v5.1.4/executable.html#cluster-execution].  
+There are several parameters in the main pipeline configuration dedicated to running on HPC clusters, such as the queue name, priority and max number of jobs. More details [here](https://github.com/MayroseLab/Panoramic/wiki/Details-about-configuration-parameters).  
+Once you have the queue wrapper script ready, you can run a pipeline using the HPC cluster like this:  
+`snakemake -s </path/to/pipeline.snakefile> --configfile </path/to/main_conf.yml> --use-conda -p -j <max number of jobs> --cluster "python </path/to/queue_wrapper_script.py>" --latency-wait 60 --jobscript </path/to/jobscript.sh>`  
+For `jobscript.sh`, you can use `util/jobscript.sh`.  
+It is good practice to also send the command as a queue job (**Note**: Some systems do not allow jobs to create more jobs. In this case, this will not work). So on a PBS-Pro system the script to be sent to queue will look something like:
+```
+#!/bin/bash
+#PBS -S /bin/bash
+#PBS -N Panoramic
+#PBS -r y
+#PBS -q my_queue
+#PBS -V
+#PBS -e /path/to/workdir/panoramic.ERE
+#PBS -o /path/to/workdir/panoramic.OUT
+
+hostname
+conda activate snakemake-panoramic
+
+cd /path/to/workdir
+snakefile="/path/to/Panoramic/map_to_pan/PGC_map_to_pan.snakefile"
+qsub_script="/path/to/Panoramic/util/pbs_qsub_snakemake_wrapper.py"
+job_script="/path/to/Panoramic/util/jobscript.sh"
+snakemake -s $snakefile --configfile conf_test_map_to_pan.yml --cluster "python $qsub_script" --latency-wait 60 --use-conda -p -j 400 --jobscript "$job_script" >out 2>err
+```
+And the whole process can be started by running `qsub Panoramic.sh`
 ### Resuming failed runs
