@@ -21,3 +21,40 @@ For genome annotation, Panoramic calls the MAKER pipeline, which can perform evi
 In addition, MAKER also performs ab-initio gene prediction using Augustus. Augustus must be trained for a specific organism. However, pre-trained sets are available for some species. You can check to see if your organism is [on the list](http://augustus.gobics.de/binaries/README.TXT). If not, there are several tutorials about training Augustus, e.g [this one](https://vcru.wisc.edu/simonlab/bioinformatics/programs/augustus/docs/tutorial2015/training.html).
 ## Constructing a pan-genome
 This section assumes that Panoramic is set-up and that you have all the reference and HQ sample data ready.
+### Configuration
+Panoramic pipelines expect three configuration files: one with information about LQ samples, one with information about HQ samples and the main pipeline configuration.
+* The LQ configuration is a tab-separated values (TSV) file with two columns: name of the sample and the ENA/SRA run accession. Each line represents one sample.
+* The HQ configuration is a TSV file with the following columns: sample name, annotation gff, genome fasta and proteins fasta. The last three columns should contain full paths to the input files per HQ sample.
+* The main configuration is a YAML file with many parameters as well as paths referring to other input files, including the LQ and HQ samples TSVs. A full descriptions of all configuration parameters can be found [here](https://github.com/MayroseLab/Panoramic/wiki/Details-about-configuration-parameters).
+
+Note that configurations slightly differ between the map-to-pan and de-novo pipelines.  
+To create the required configurations, you can use the templates provided for each pipeline:  
+**Map-to-pan**:  
+```
+map_to_pan/LQ_samples_info_map_to_pan.tsv
+map_to_pan/HQ_samples_info_map_to_pan.tsv
+map_to_pan/conf_template_map_to_pan.yml
+```
+**De-novo**:
+```
+de_novo/LQ_samples_info_de_novo.tsv
+de_novo/HQ_samples_info_de_novo.tsv
+de_novo/conf_template_de_novo.yml
+```
+You can also find some configuration examples under the `test` section (further discussed below).
+Copy the relevant configuration templates and edit them using any text editor (vim, notepad etc).
+### Running the pipeline
+Once the three configuration files are ready, you can run the pipeline of your choice.  
+Start by activating the Panoramic Conda environment:  
+`conda activate snakemake-panoramic`  
+Then run the pipeline using the command:  
+`snakemake -s </path/to/pipeline.snakefile> --configfile </path/to/main_conf.yml> --use-conda -p`
+Snakefiles can be found at `map_to_pan/PGC_map_to_pan.snakefile` and `de_novo/PGC_de_novo.snakefile`.  
+Note that you may use any (Snakemake CLI)[https://snakemake.readthedocs.io/en/stable/executing/cli.html] option. Two very useful ones are:  
+* `-n` - perform a "dry run" - commands will be printed to the screen but nothing will be run. This is recommended before starting the actual run, to make sure you're running the intended procedure and detect any issues with the run.
+* `-k` - keep running the pipeline as far as possible, even if certain jobs fails.
+
+Since complete pipeline runs can take hours to days, it is recommended that you run in the background and redirect STDOUT andSTDERR to files:  
+`snakemake -s </path/to/pipeline.snakefile> --configfile </path/to/main_conf.yml> --use-conda -p >out 2>err &`
+### Running on HPC clusters
+### Resuming failed runs
