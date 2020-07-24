@@ -48,7 +48,7 @@ Once the three configuration files are ready, you can run the pipeline of your c
 Start by activating the Panoramic Conda environment:  
 `conda activate snakemake-panoramic`  
 Then run the pipeline using the command:  
-`snakemake -s </path/to/pipeline.snakefile> --configfile </path/to/main_conf.yml> --use-conda -p`
+`snakemake -s </path/to/pipeline.snakefile> --configfile </path/to/main_conf.yml> --use-conda -p`  
 Snakefiles can be found at `map_to_pan/PGC_map_to_pan.snakefile` and `de_novo/PGC_de_novo.snakefile`.  
 Note that you may use any (Snakemake CLI)[https://snakemake.readthedocs.io/en/stable/executing/cli.html] option. Two very useful ones are:  
 * `-n` - perform a "dry run" - commands will be printed to the screen but nothing will be run. This is recommended before starting the actual run, to make sure you're running the intended procedure and detect any issues with the run.
