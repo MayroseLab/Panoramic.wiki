@@ -20,6 +20,15 @@ Once all dependencies have been installed, you can install Panoramic by followin
 3. Activate the environment (do this everytime you want to run Panoramic):  
 `$ conda activate snakemake-panoramic`
 ## MAKER configuration
+Before running Panoramic for the first time, you'll need to configure MAKER. This is done by editing the files found under `genome_annotation/annotation_templates/annotation/maker_exe.ctl`. This file contains paths to various executables. You can either complete them manually, or (assuming MAKER was successfully installed), do the following:
+```
+$ cd genome_annotation/annotation_templates/annotation
+$ mkdir tmp
+$ cd tmp
+$ maker -CTL
+$ cp maker_exe.ctl ../
+$ rm -rf tmp
+```
 ## Configuration for HPC clusters
 If you're planning to run Panoramic on an HPC cluster (highly recommended), you'll have to make some configurations. Panoramic was tested on a PBS-Pro queue, but should be able to use any queuing system. To configure for your system, you'll need to make some edits to the qsub script found under `Panoramic/util/pbs_qsub_snakemake_wrapper.py`. Also see the [Cluster Execution section](https://snakemake.readthedocs.io/en/v5.1.4/executable.html#cluster-execution) in the Snakemake documentation for more details and examples.
 ## Testing you installation
