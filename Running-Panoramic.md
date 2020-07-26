@@ -1,5 +1,5 @@
 # Running Panoramic
-This page explains how to construct pan-genomes using Panoramic. It starts with a general introduction to the pipelines and their inputs, then explains in detail how to configure and run the pipelines, and finally an example run of a test data set is shown.
+This page explains how to construct pan-genomes using Panoramic. It starts with a general introduction to the pipelines and their inputs, then explains in detail how to configure and run the pipelines and finally we go through the pipelines outputs. A worked example of a run can be found [here](https://github.com/MayroseLab/Panoramic/wiki/Example-run).
 ## The Panoramic pipelines
 Panoramic provides two pipelines implementing two different approaches for constructing pan-genomes: the "de-novo" approach and the "map-to-pan" approach.  In the de-novo pipeline, all input genomes are de-novo assembled and annotated, after which they are compared to one another to create the pan-genome. Gene PAV is detected by means of clustering protein sequences into orthology groups. This is the more "traditional" approach, commonly used for bacterial pan-genome construction. The main drawback of this approach is that it requires the full genome annotation of each genome, which is a computationally-intense and challenging process. The alternative is the map-to-pan approach, in which assembled genomes are first compared to the reference sequence and to one another, through an iterative procedure, to detect "novel" sequences not present in the reference. Annotation is only performed on these novel sequences, thus saving a lot of computations. Gene PAV is detected by mapping sequencing reads to the pan genome sequence and checking the coverage of each gene. Users may choose one of the approaches, according to their needs and available resources, or they can run both and see which works better for their research.  
 
@@ -84,4 +84,8 @@ job_script="/path/to/Panoramic/util/jobscript.sh"
 snakemake -s $snakefile --configfile conf_test_map_to_pan.yml --cluster "python $qsub_script" --latency-wait 60 --use-conda -p -j 400 --jobscript "$job_script" >out 2>err
 ```
 And the whole process can be started by running `qsub Panoramic.sh`
-### Monitoring and resuming failed runs
+### Monitoring, logging and error handling
+The main log, indicating currently-running steps (rules) and error messages, is printed to STDERR. Further details regarding the progress of each step and possible errors are available in step-specific logs storing STDOUT and SDTERR of specific processes. These can be found under `<output directory>/logs/`. File names have the format `<sample name>_<rule name>.<out/err>`. If the step is not specific to a single sample, the the prefix `all_samples` is used.  
+For example, if the pipeline fails and the main log indicates `Error executing rule merge_reads` for sample S123, then you should probably look at the file `logs/S123_merge_reads.err`.
+### Resuming failed runs
+## Outputs
