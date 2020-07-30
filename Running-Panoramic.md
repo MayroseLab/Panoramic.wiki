@@ -90,3 +90,10 @@ For example, if the pipeline fails and the main log indicates `Error executing r
 ### Resuming failed runs
 Snakemake workflows come with integrated caching abilities, meaning that failed runs can always be resumed by simply rerunning the pipeline. The workflow will automatically detect which steps still need to run, based on what files are present. This means that if a pipeline run failed due to some environment issue (e.g machine/storage/network downtime), you should just rerun or re-submit the job. If the failure occurred due to issues with the data, you may need to rerun some completed steps. To do that, you'll need to manually delete the outputs of the relevant steps, which can be determined from the logs.
 ## Outputs
+The main outputs of the pipelines are:  
+* `<output dir>/all_samples/pan_genome/pan_genome.fasta` - pan genome genomic sequences. These include the reference genome + all novel sequences collected from all HQ and LQ samples.
+* `<output dir>/all_samples/pan_genome/all_novel.fasta` - only novel genomic sequences (from HQ and LQ samples)
+* `<output dir>/all_samples/pan_genome/pan_genes.gff` - all pan genome gene models (GFF3 format), including reference and non-reference genes.
+* `<output dir>/all_samples/pan_genome/pan_proteome.fasta` - protein sequences for all reference and non-reference genes.
+* `<output dir>/all_samples/pan_genome/pan_PAV.tsv` - the gene presence/absence matrix, as a tab-separated-values (TSV) table.
+* `<output dir>/all_samples/stats/report.html/ipynb` - a statistical report about the constructed pan genome, in html and Jupyter notebook formats.
