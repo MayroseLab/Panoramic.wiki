@@ -29,6 +29,7 @@ $ maker -CTL
 $ cp maker_exe.ctl ../
 $ rm -rf tmp
 ```
+In additio you need to set a value for the `TMP` parameter in the `maker_opt.ctl` file. This should be a path accessible to all machines running the pipeline, for MAKER to write temporary files.
 ## Configuration for HPC clusters
 If you're planning to run Panoramic on an HPC cluster (highly recommended), you'll have to make some configurations. Panoramic was tested on a PBS-Pro queue, but should be able to use any queuing system. To configure for your system, you'll need to make some edits to the qsub script found under `Panoramic/util/pbs_qsub_snakemake_wrapper.py`. Also see the [Cluster Execution section](https://snakemake.readthedocs.io/en/v5.1.4/executable.html#cluster-execution) in the Snakemake documentation for more details and examples.
 ## Testing you installation
