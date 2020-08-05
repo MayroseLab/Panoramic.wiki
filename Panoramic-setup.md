@@ -8,8 +8,6 @@ Conda is a popular package and environment manager. I recommend Miniconda (but A
 ### MAKER
 MAKER is the annotation tool used by Panoramic. Unfortunately, there is no available Conda env and installing it is a bit of a mess... Visit [their website](https://www.yandell-lab.org/software/maker.html) and follow the instructions there. You'll have to register first. If you have difficulties installing MAKER, check out the [discussion group](https://groups.google.com/forum/#!forum/maker-devel). It's OK if you end up installing MAKER using [Environment modules](http://modules.sourceforge.net/), just make sure that you can run maker from the command line like this:  
 `$ maker -version`
-### RaGOO (for De-novo pipeline only)
-As part of the De-novo pipeline, RaGOO is used for ordering contigs into pseudo-molecules. Since there is no available Conda env, you'll have to install RaGOO. Just follow the instructions [here](https://github.com/malonge/RaGOO).
 ## Installation
 Once all dependencies have been installed, you can install Panoramic by following the steps below:  
 1. Clone the repository:  
