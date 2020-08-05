@@ -18,9 +18,6 @@ This page contains detailed descriptions of all parameters found in the pipeline
 ### Assembly  
 `min_length` - assembled contigs shorter than this value are discarded and not annotated.  
 `min_coverage` - assembled contigs with contig coverage lower than this value are discarded and not annotated.  
-`ragoo_script` - full path to the `ragoo.py` script (created during RaGOO installation).  
-`gap_size` gap size between ordered contigs in RaGOO assembly. 10 is usually a good value allowing annotations to cross contig boundaries without creating too many fusion genes.  
-`contig_borders_script` - full path to the `get_contig_borders.py` script (created during RaGOO installation).  
 `busco_set` - name of BUSCO lineage to be used when assessing assembly completeness. You can find the list of available lineages [here](https://busco.ezlab.org/list_of_lineages.html) - just copy paste the one relevant to your organism.  
 ### GAWN liftover  
 `liftover_transcripts` - full path to a fasta file containing transcript (cDNA/CDS) sequences. These are usually the reference transcripts, but may be any set that the user wants to use for lift-over.  
