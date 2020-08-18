@@ -17,7 +17,7 @@ The next step is to configure the pipeline. The example shown here is for runnin
 ```
 $ cd ../map_to_pan/
 ```
-The LQ samples configuration (`LQ_samples_info_map_to_pan.tsv`) is ready for use - no need to change anything. Use any text editor to modify `HQ_samples_info_map_to_pan.tsv` so that it contains **full paths** to the test data. Next, edit the main configuration `conf_test_map_to_pan.yml`. Specifically, the following parameters need to be modified into full paths:
+The LQ samples configuration (`LQ_samples_info_map_to_pan.tsv`) is ready for use - no need to change anything. Use any text editor to modify `HQ_samples_info_map_to_pan.tsv` so that it contains **full paths** to the test data in all fields. Next, edit the main configuration `conf_test_map_to_pan.yml`. Specifically, the following parameters need to be modified into full paths:
 ```
 samples_info_file
 hq_genomes_info_file
