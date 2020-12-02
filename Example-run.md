@@ -1,5 +1,5 @@
 # Example/test run
-This page will walk you through an example pan-genome construction run. This can be useful both to make sure that Panoramic was installed properly and as an example for obtaining date configuring, and running Panoramic.  
+This page will walk you through an example pan-genome construction run. This can be useful both to make sure that Panoramic was installed properly and as an example for obtaining data, configuring, and running Panoramic.  
 Start by activating the Panoramic Snakemake conda environment:  
 ```
 $ conda activate snakemake-panoramic
