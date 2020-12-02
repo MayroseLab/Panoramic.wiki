@@ -6,7 +6,7 @@ $ conda activate snakemake-panoramic
 ```
 then go to the Panoramic test directory:  
 ```
-$ cd test`
+$ cd test
 ```
 Next, download and prepare the relevant reference and HQ samples data. A script was prepared to do that automatically:  
 ```
