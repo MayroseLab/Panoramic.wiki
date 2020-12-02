@@ -29,6 +29,7 @@ repeats_library
 transcripts
 proteins
 ```
+You must also set a value for the `ppn` parameter. If you are running on an HPC cluster, this is the maximum number of CPUs to be used on a single node (for multiprocess steps). If you are running locally, this is the maximum number of CPUs to be used on your local machine.  
 In addition, if you plan to use a HPC cluster, you also need to set appropriate values to the parameters in the `Environment` section - see details [here](https://github.com/MayroseLab/Panoramic/wiki/Details-about-configuration-parameters#environment-1). If needed, also set the value for the `maker_load` parameter according to your MAKER installation (details [here](https://github.com/MayroseLab/Panoramic/wiki/Details-about-configuration-parameters#annotation)).  
 We are now ready to run the pipeline. If you want to runs locally:
 ```
