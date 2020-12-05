@@ -22,6 +22,7 @@ This page contains detailed descriptions of all parameters found in the pipeline
 ### GAWN liftover  
 `liftover_transcripts` - full path to a fasta file containing transcript (cDNA/CDS) sequences. These are usually the reference transcripts, but may be any set that the user wants to use for lift-over.  
 `min_identity` - the percentage of sequence identity required for a transcript to be lifted-over. This may depend on the origin of the lift-over transcripts, but when using transcripts from the same species, a value of ~95 is reasonable.  
+`max_ratio_diff` - the maximum protein length ratio difference required for a transcript to be lifted-over. For example, if the protein product of the input transcript is of length 100 aa, and the parameter is set to 0.1, then the product of the lift-over transcript must be 90-110 aa long. This cutoff is useful for avoiding truncated or unreliably-long lift-overs.  
 ### Annotation  
 `maker_load` - a command required for making MAKER available from the command line, e.g a `module load` command. If no such command is needed, use `""`.  
 `repeats_library` - full path to a fasta file containing repetitive elements that MAKER can use for repeat masking. Such data may be acquired from [RepBase](https://www.girinst.org/repbase/) (or other relevant DB), or generated in-house using a software like [RepeatModeler](http://www.repeatmasker.org/RepeatModeler/). If no repeat library is available, the user may create a dummy library by creating a fasta file with a single record with any random sequence.  
