@@ -49,4 +49,4 @@ snakemake -s $snakefile --configfile conf_test_map_to_pan.yml --cluster "python 
 # If no errors occur, start the run:
 snakemake -s $snakefile --configfile conf_test_map_to_pan.yml --cluster "python $qsub_script" --latency-wait 60 --use-conda -p -j <# jobs> --jobscript "$job_script" >out 2>err &
 ```
-The pipeline should run for a while (depending on allocated resources). Once complete, you can explore the outputs [described here](https://github.com/MayroseLab/Panoramic/wiki/Running-Panoramic#outputs).
+Downloading packages and data, as well as performing the analysis takes some time, so you'll probably need to let the pipeline run overnight. Once complete, you can explore the outputs [described here](https://github.com/MayroseLab/Panoramic/wiki/Running-Panoramic#outputs).
