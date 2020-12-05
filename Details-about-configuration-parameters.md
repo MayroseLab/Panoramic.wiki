@@ -48,6 +48,7 @@ This page contains detailed descriptions of all parameters found in the pipeline
 `reference_genome` - full path to the fasta file of the reference genome  
 `reference_proteins` - full path to the fasta file containing reference protein sequences  
 `reference_annotation` - full path to the GFF3 file containing reference gene models  
+`id_simplify_function` - a python function in the [lambda syntax](https://www.w3schools.com/python/python_lambda.asp) describing a procedure to be applied to gene IDs of the reference gff. If this is not needed, leave the value as `"lambda x: x"`  
 ### Reads pre processing (RPP)  
 `trimming_modules` - a string describing the various trimming and QA modules to be applied by Trimmomatic. See the [Trimmomatic manual](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf) for details or use `"SLIDINGWINDOW:5:15 MINLEN:40"`  
 `merge_min_overlap` - minimal number of overlapping bases required to perform PE read merging. With most standard Illumina libraries, 10 should be a reasonable value.  
