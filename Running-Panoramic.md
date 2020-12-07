@@ -17,17 +17,17 @@ Both Panoramic pipelines accept samples (genomes) of three types, or quality lev
 All genomic, transcriptomic and proteomic sequences for reference and HC samples should be provided as FASTA files. Genome annotations should be provided as GFF3 files. A few things to note:
 * Make sure GFF3 files do **not** contain a FASTA section and that genes are made of features of types gene, mRNA, exon, and CDS (five_prime_UTR and three_prime_UTR are optional). It's OK if other types of features are also present.
 * Make sure chromosome names match between FASTA and GFF3 files. Common issues: "chr1" vs. "1", "chr1" vs. "Chr1" etc.
-* Transcript and protein FASTA headers must match the ID attribute of mRNA features in the respective GFF3 files. This is not always the case when downloading data from various DBs, so you may need to process your files before they can go into Panoramic. It is recommended to run the script `util/validate_sample.py` on the reference and on each HQ sample to ensure GFF3 and FASTA files match.
+* Transcript and protein FASTA headers must match the ID attribute of mRNA features in the respective GFF3 files. This is not always the case when downloading data from various DBs, so you may need to process your files before they can go into Panoramic. It is recommended to run the script `util/validate_sample.py` on the reference and on each HC sample to ensure GFF3 and FASTA files match.
 ### Annotation evidence
 For genome annotation, Panoramic calls the MAKER pipeline, which can perform evidence-based annotation. Evidence are provided as FASTA files of transcript or protein sequences. In some cases, you'll only have the reference transcripts and proteins as evidence, but it is recommended to try and enrich the evidence collection, so more novel genes can be detected. Any assembled transcript sets from the same organism can be used. Protein sequences can also be taken from closely-related organisms.  
 In addition, MAKER also performs ab-initio gene prediction using Augustus. Augustus must be trained for a specific organism. However, pre-trained sets are available for some species. You can check to see if your organism is [on the list](http://augustus.gobics.de/binaries/README.TXT). If not, there are several tutorials about training Augustus, e.g [this one](https://vcru.wisc.edu/simonlab/bioinformatics/programs/augustus/docs/tutorial2015/training.html).
 ## Constructing a pan-genome
-This section assumes that Panoramic is set-up and that you have all the reference and HQ sample data ready.
+This section assumes that Panoramic is set-up and that you have all the reference and HC sample data ready.
 ### Configuration
-Panoramic pipelines expect three configuration files: one with information about LQ samples, one with information about HQ samples and the main pipeline configuration.
-* The LQ configuration is a tab-separated values (TSV) file with two columns: name of the sample and the ENA/SRA run accession. Each line represents one sample.
-* The HQ configuration is a TSV file with the following columns: sample name, annotation gff, genome fasta and proteins fasta. The last three columns should contain full paths to the input files per HQ sample.
-* The main configuration is a YAML file with many parameters as well as paths referring to other input files, including the LQ and HQ samples TSVs. A full descriptions of all configuration parameters can be found [here](https://github.com/MayroseLab/Panoramic/wiki/Details-about-configuration-parameters).
+Panoramic pipelines expect three configuration files: one with information about LC samples, one with information about HC samples and the main pipeline configuration.
+* The LC configuration is a tab-separated values (TSV) file with two columns: name of the sample and the ENA/SRA run accession. Each line represents one sample.
+* The HC configuration is a TSV file with the following columns: sample name, annotation gff, genome fasta and proteins fasta. The last three columns should contain full paths to the input files per HC sample.
+* The main configuration is a YAML file with many parameters as well as paths referring to other input files, including the LC and HC samples TSVs. A full descriptions of all configuration parameters can be found [here](https://github.com/MayroseLab/Panoramic/wiki/Details-about-configuration-parameters).
 
 Note that configurations slightly differ between the map-to-pan and de-novo pipelines.  
 To create the required configurations, you can use the templates provided for each pipeline:  
