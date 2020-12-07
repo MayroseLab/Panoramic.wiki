@@ -25,6 +25,7 @@ $ mkdir tmp
 $ cd tmp
 $ maker -CTL
 $ cp maker_exe.ctl ../
+$ cd ../
 $ rm -rf tmp
 ```
 In additio you need to set a value for the `TMP` parameter in the `maker_opt.ctl` file. This should be a path accessible to all machines running the pipeline, for MAKER to write temporary files.
