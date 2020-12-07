@@ -3,7 +3,7 @@ This page explains how to construct pan-genomes using Panoramic. It starts with 
 ## The Panoramic pipelines
 Panoramic provides two pipelines implementing two different approaches for constructing pan-genomes: the "de-novo" approach and the "map-to-pan" approach.   
 ![](https://github.com/MayroseLab/Panoramic/blob/master/img/approaches.JPG?raw=true)  
-Panoramic can handle different types of input samples, namely low-quality (LQ), high-quality (HQ) and reference-level samples. The following workflows are used for constructing pan-genomes:
+Panoramic can handle different types of input samples, namely low-coverage (LC), high-coverage (HC) and reference-level samples. The following workflows are used for constructing pan-genomes:
 ![](https://github.com/MayroseLab/Panoramic/blob/master/img/workflows.JPG?raw=true)
 Both pipelines are implemented as [Snakemake](https://snakemake.readthedocs.io/en/stable/) workflows. Snakemake is a workflow management system, and although you don't need to be familiar with it to run Panoramic, it can be useful to take a quick look at [this page](https://snakemake.readthedocs.io/en/v5.1.4/executable.html) about executing Snakemake workflows.  
 The workflows code can be found at `Panoramic/de_novo/PGC_de_novo.snakefile` and `Panoramic/map_to_pan/PGC_map_to_pan.snakefile`.
