@@ -12,7 +12,7 @@ MAKER is the annotation tool used by Panoramic. Unfortunately, there is no avail
 Once all dependencies have been installed, you can install Panoramic by following the steps below:  
 1. Clone the repository with current development code:  
 `$ git clone https://github.com/MayroseLab/Panoramic.git`
-2. To switch to the latest stable release, use:
+2. To switch to the latest stable release, use:  
 `$ cd Panoramic`  
 `$ git checkout <version>`, e.g. `$ git checkout v1.0.0`  
 3. Create the Panoramic environment:  
