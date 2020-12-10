@@ -10,12 +10,14 @@ MAKER is the annotation tool used by Panoramic. Unfortunately, there is no avail
 `$ maker -version`
 ## Installation
 Once all dependencies have been installed, you can install Panoramic by following the steps below:  
-1. You can download the latest stable release from the [Panoramic Releases](https://github.com/MayroseLab/Panoramic/releases) page and than extract it (e.g. `tar -zxvf v1.0.0.tar.gz`) or clone the repository with current development code:  
+1. Clone the repository with current development code:  
 `$ git clone https://github.com/MayroseLab/Panoramic.git`
-2. Create the Panoramic environment:  
+2. To switch to the latest stable release, use:
 `$ cd Panoramic`  
+`$ git checkout <version>`, e.g. `$ git checkout v1.0.0`  
+3. Create the Panoramic environment:  
 `$ conda env create -f conda_env/snakemake.yml`
-3. Activate the environment (do this everytime you want to run Panoramic):  
+4. Activate the environment (do this everytime you want to run Panoramic):  
 `$ conda activate snakemake-panoramic`
 ## MAKER configuration
 Before running Panoramic for the first time, you'll need to configure MAKER. This is done by editing the files found under `genome_annotation/annotation_templates/annotation/maker_exe.ctl`. This file contains paths to various executables. You can either complete them manually, or (assuming MAKER was successfully installed), do the following:
