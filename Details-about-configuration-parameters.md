@@ -38,6 +38,7 @@ This page contains detailed descriptions of all parameters found in the pipeline
 `ppn` - processes per node. This is the maximal number of CPUs to be used by a single job. Set this value to the number of CPUs available on a single machine in your cluster (when using a HPC cluster). When running locally, this is the number of CPUs to be used on the local machine.  
 `max_ram` - maximal RAM to be used by a single job. This should usually be in the range of Gbs, so values like `20g` or even `100g` are reasonable, depending on the available resources on cluster machines (when using a HPC cluster).  
 `max_jobs` - if running on a HPC cluster, this is the maximal number of jobs the pipeline may submit at a time. If running locally, this is the maximal number of processes the pipeline will use in parallel.  
+`cluster_wrapper` - same as the value for the `--cluster` parameter, when running on an HPC cluster (e.g. `python cluster_wrapper.py`.  
 # Map-to-pan configuration
 ### input/output  
 `samples_info_file` - full path to the LQ samples TSV  
@@ -77,3 +78,4 @@ This page contains detailed descriptions of all parameters found in the pipeline
 `ppn` - processes per node. This is the maximal number of CPUs to be used by a single job. Set this value to the number of CPUs available on a single machine in your cluster (when using a HPC cluster).  
 `max_ram` - maximal RAM to be used by a single job. This should usually be in the range of Gbs, so values like `20g` or even `100g` are reasonable, depending on the available resources on cluster machines (when using a HPC cluster).  
 `max_jobs` - if running on a HPC cluster, this is the maximal number of jobs the pipeline may submit at a time. If running locally, this is the maximal number of processes the pipeline will use in parallel.  
+`cluster_wrapper` - same as the value for the `--cluster` parameter, when running on an HPC cluster (e.g. `python cluster_wrapper.py`.  
