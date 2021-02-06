@@ -11,4 +11,5 @@ Once setup is complete, you can learn more about [configuring and running Panora
 ## Questions and bug reports
 Please submit all your questions to the [Issues](https://github.com/MayroseLab/Panoramic/issues) section of this repository.
 ## Publication and citing
-Panormaic has not been published yet. If you use it, please cite the github URL https://github.com/MayroseLab/Panoramic.
+Panoramic (v1.1) was published in MER. If you use it, please cite:  
+[Glick, L., & Mayrose, I. (2021). Panoramic: A package for constructing eukaryotic pan‐genomes. Molecular Ecology Resources](https://onlinelibrary.wiley.com/doi/abs/10.1111/1755-0998.13344?af=R)
