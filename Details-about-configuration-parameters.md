@@ -1,4 +1,4 @@
-This page contains detailed descriptions of all parameters found in the pipelines' main (YAML) configurations.  
+This page contains detailed descriptions of all parameters found in the pipelines' main (YAML) configurations and the annotation configuration.  
 **Note**: when using a parameter value containing spaces, wrap it in double quotes (`parameter: "value with spaces"`).
 # De-novo configuration
 `name` - This will be used as the job name when running on an HPC cluster.  
@@ -11,27 +11,22 @@ This page contains detailed descriptions of all parameters found in the pipeline
 `reference_genome` - full path to the fasta file of the reference genome  
 `reference_proteins` - full path to the fasta file containing reference protein sequences  
 `reference_annotation` - full path to the GFF3 file containing reference gene models  
+`reference_cds` - full path to the fasta files containing reference CDS sequences  
+`reference_transcripts` - full path to the fasta files containing reference transcript sequences  
 ### Reads pre processing (RPP)  
 `trimming_modules` - a string describing the various trimming and QA modules to be applied by Trimmomatic. See the [Trimmomatic manual](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf) for details or use `"SLIDINGWINDOW:5:15 MINLEN:40"`  
 `merge_min_overlap` - minimal number of overlapping bases required to perform PE read merging. With most standard Illumina libraries, 10 should be a reasonable value.  
 `merge_max_mismatch_ratio` - maximal ratio of mismatches in overlapping region required to perform PE read merging. With most standard Illumina libraries, 0.2 should be a reasonable value. 
 ### Assembly  
+`assembler` - the assembly software to use. One of: 'spades', 'megahit', or 'minia'. SPAdes usually produces the most contiguous assemblies but is memory-intense and is useful for small genomes only. MEGAHIT is faster, and Minia is very memory-efficient, and thus useful for large genomes.  
 `min_length` - assembled contigs shorter than this value are discarded and not annotated.  
-`min_coverage` - assembled contigs with contig coverage lower than this value are discarded and not annotated.  
 `busco_set` - name of BUSCO lineage to be used when assessing assembly completeness. You can find the list of available lineages [here](https://busco.ezlab.org/list_of_lineages.html) - just copy paste the one relevant to your organism.  
-### GAWN liftover  
-`liftover_transcripts` - full path to a fasta file containing transcript (cDNA/CDS) sequences. These are usually the reference transcripts, but may be any set that the user wants to use for lift-over.  
-`min_identity` - the percentage of sequence identity required for a transcript to be lifted-over. This may depend on the origin of the lift-over transcripts, but when using transcripts from the same species, a value of ~95 is reasonable.  
-`max_ratio_diff` - the maximum protein length ratio difference required for a transcript to be lifted-over. For example, if the protein product of the input transcript is of length 100 aa, and the parameter is set to 0.1, then the product of the lift-over transcript must be 90-110 aa long. This cutoff is useful for avoiding truncated or unreliably-long lift-overs.  
 ### Annotation  
-`maker_load` - a command required for making MAKER available from the command line, e.g a `module load` command. If no such command is needed, use `""`.  
-`repeats_library` - full path to a fasta file containing repetitive elements that MAKER can use for repeat masking. Such data may be acquired from [RepBase](https://www.girinst.org/repbase/) (or other relevant DB), or generated in-house using a software like [RepeatModeler](http://www.repeatmasker.org/RepeatModeler/). If no repeat library is available, the user may create a dummy library by creating a fasta file with a single record with any random sequence.  
-`additional_transcripts` - full path to a fasta file containing transcripts to be used as evidence during MAKER annotation. The file may contain the same sequences as the lift-over transcripts or it can contain additional transcripts available from other samples or RNA-seq assembly analyses. Multiple files may be used, separated by commas (`/path/to/liftover.fa,/path/to/more_transcripts.fa`).  
-`proteins` - full path to a fasta file containing protein sequences to be used as evidence during MAKER annotation. Proteins may originate from the same species or from other relevant species. Multiple files may be used, separated by commas (`/path/to/ref_proteins.fa,/path/to/other_species_proteins.fa`). 
-`augustus_species` - name of species for which Augustus has been pre-trained. This will be used for ab-initio gene prediction. See the [list of species available with augustus](http://augustus.gobics.de/binaries/README.TXT) or [train Augustus yourself](https://vcru.wisc.edu/simonlab/bioinformatics/programs/augustus/docs/tutorial2015/training.html).  
+`transcripts` - paths to all transcripts fasta files, separated by commas (including ref). These will be used as annotation evidence.  
+`proteins` - paths to all proteins fasta files, separated by commas (including ref). These will be used as annotation evidence.  
+`annotation_yml_template` - full path to the annotation configuration yaml.
 ### Annotation filtration  
 `min_protein` - proteins shorter than this value (in number of residues) will be discarded. Very short proteins are often a result of erroneous or partial prediction.  
-`max_aed` - each gene model generated by MAKER is assigned an Annotation Edit Distance (AED) between 0 and 1, indicating how different a model is from the available evidence. An AED score of 1 means there is no evidence support for the model and it is purely based on ab-initio prediction. Models with AED larger than this value will be discarded. The value depends on how much you want to rely on the evidence. When solid evidence are available, a value of 0.3-0.5 is recommended. If the quality and/or quantity of evidence data is limited, you may want to increase the value.   
 ### Environment  
 `queue` - name of the queue to which jobs will be submitted (when using a HPC cluster).  
 `priority` - submitted job priority (when using a HPC cluster).  
@@ -55,18 +50,58 @@ This page contains detailed descriptions of all parameters found in the pipeline
 `merge_min_overlap` - minimal number of overlapping bases required to perform PE read merging. With most standard Illumina libraries, 10 should be a reasonable value.  
 `merge_max_mismatch_ratio` - maximal ratio of mismatches in overlapping region required to perform PE read merging. With most standard Illumina libraries, 0.2 should be a reasonable value. 
 ### Assembly  
+`assembler` - the assembly software to use. One of: 'spades', 'megahit', or 'minia'. SPAdes usually produces the most contiguous assemblies but is memory-intense and is useful for small genomes only. MEGAHIT is faster, and Minia is very memory-efficient, and thus useful for large genomes.  
 `min_length` - assembled contigs shorter than this value are discarded and not annotated.  
-`min_coverage` - assembled contigs with contig coverage lower than this value are discarded and not annotated.  
 `busco_set` - name of BUSCO lineage to be used when assessing assembly completeness. You can find the list of available lineages [here](https://busco.ezlab.org/list_of_lineages.html) - just copy paste the one relevant to your organism.  
-### Annotation  
-`maker_load` - a command required for making MAKER available from the command line, e.g a `module load` command. If no such command is needed, use `""`.  
-`repeats_library` - full path to a fasta file containing repetitive elements that MAKER can use for repeat masking. Such data may be acquired from [RepBase](https://www.girinst.org/repbase/) (or other relevant DB), or generated in-house using a software like [RepeatModeler](http://www.repeatmasker.org/RepeatModeler/). If no repeat library is available, the user may create a dummy library by creating a fasta file with a single record with any random sequence.  
-`transcripts` - full path to a fasta file containing transcripts to be used as evidence during MAKER annotation. The file may contain any transcript sequences available from the reference or other samples or RNA-seq assembly analyses. Multiple files may be used, separated by commas (`/path/to/liftover.fa,/path/to/more_transcripts.fa`).  
-`proteins` - full path to a fasta file containing protein sequences to be used as evidence during MAKER annotation. Proteins may originate from the same species or from other relevant species. Multiple files may be used, separated by commas (`/path/to/ref_proteins.fa,/path/to/other_species_proteins.fa`). 
-`augustus_species` - name of species for which Augustus has been pre-trained. This will be used for ab-initio gene prediction. See the [list of species available with augustus](http://augustus.gobics.de/binaries/README.TXT) or [train Augustus yourself](https://vcru.wisc.edu/simonlab/bioinformatics/programs/augustus/docs/tutorial2015/training.html).  
+### Annotation
+`transcripts` - paths to all transcripts fasta files, separated by commas (including ref). These will be used as annotation evidence.  
+`proteins` - paths to all proteins fasta files, separated by commas (including ref). These will be used as annotation evidence.  
+`annotation_yml_template` - full path to the annotation configuration yaml.  
+`chunk_size` - novel sequences will be broken into chunks of this size (in bp) for parallel processing. Chunks should be much larger than the expected gene size, but not too large so efficient parallelization can be achieved.  
 ### Annotation filtration  
 `min_protein` - proteins shorter than this value (in number of residues) will be discarded. Very short proteins are often a result of erroneous or partial prediction.  
-`max_aed` - each gene model generated by MAKER is assigned an Annotation Edit Distance (AED) between 0 and 1, indicating how different a model is from the available evidence. An AED score of 1 means there is no evidence support for the model and it is purely based on ab-initio prediction. Models with AED larger than this value will be discarded. The value depends on how much you want to rely on the evidence. When solid evidence are available, a value of 0.3-0.5 is recommended. If the quality and/or quantity of evidence data is limited, you may want to increase the value.  
+`similarity_threshold_proteins` - to avoid redundant proteins in the pan-genome, all novel proteins are clustered based on sequence similarity using [CD-HIT](http://weizhongli-lab.org/cd-hit/). The value is passed on to the `-c` option of CD-HIT and defined the sequence identity threshold for clustering.  
+### gene loss detection  
+`HQ_min_cov` - the fraction of a gene (between 0 and 1) that's required to be covered by a HQ sample sequence in order for it to be considered present.  
+`LQ_min_cov` - the fraction of a gene (between 0 and 1) that's required to be covered by LQ sample reads in order for it to be considered present.  
+`min_read_depth` - the number of LQ reads required in order to consider a position covered.  
+### Environment  
+`queue` - name of the queue to which jobs will be submitted (when using a HPC cluster).  
+`priority` - submitted job priority (when using a HPC cluster).  
+`ppn` - processes per node. This is the maximal number of CPUs to be used by a single job. Set this value to the number of CPUs available on a single machine in your cluster (when using a HPC cluster).  
+`max_ram` - maximal RAM to be used by a single job. This should usually be in the range of Gbs, so values like `20g` or even `100g` are reasonable, depending on the available resources on cluster machines (when using a HPC cluster).  
+`max_jobs` - if running on a HPC cluster, this is the maximal number of jobs the pipeline may submit at a time. If running locally, this is the maximal number of processes the pipeline will use in parallel.  
+`cluster_wrapper` - same as the value for the `--cluster` parameter, when running on an HPC cluster (e.g. `python cluster_wrapper.py`.  
+# Iterative assembly configuration
+### input/output  
+`samples_info_file` - full path to the LQ samples TSV  
+`hq_genomes_info_file` - full path to the HQ samples TSV  
+`out_dir` - full path to the output directory  
+### Reference  
+`reference_name` - sample name of the reference genome (e.g HG38, TAIR10)  
+`reference_genome` - full path to the fasta file of the reference genome  
+`reference_proteins` - full path to the fasta file containing reference protein sequences  
+`reference_annotation` - full path to the GFF3 file containing reference gene models  
+`id_simplify_function` - a python function in the [lambda syntax](https://www.w3schools.com/python/python_lambda.asp) describing a procedure to be applied to gene IDs of the reference gff. If this is not needed, leave the value as `"lambda x: x"`  
+### Reads pre processing (RPP)  
+`trimming_modules` - a string describing the various trimming and QA modules to be applied by Trimmomatic. See the [Trimmomatic manual](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf) for details or use `"SLIDINGWINDOW:5:15 MINLEN:40"`  
+`merge_min_overlap` - minimal number of overlapping bases required to perform PE read merging. With most standard Illumina libraries, 10 should be a reasonable value.  
+`merge_max_mismatch_ratio` - maximal ratio of mismatches in overlapping region required to perform PE read merging. With most standard Illumina libraries, 0.2 should be a reasonable value. 
+### Detect unmapped reads
+`max_mapq` - reads mapped with MAPQ (mapping quality) smaller or equal to this value will be considered unmapped.  
+`min_mismatch` - reads mapped with number of mismatches larger or equal to this value will be considered unmapped.  
+`max_qlen` - reads mapped with alignment length smaller or equal to this value will be considered unmapped.  
+### Assembly  
+`assembler` - the assembly software to use. One of: 'spades', 'megahit', or 'minia'. SPAdes usually produces the most contiguous assemblies but is memory-intense and is useful for small genomes only. MEGAHIT is faster, and Minia is very memory-efficient, and thus useful for large genomes. Since only unmapped reads are assembled, SPAdes is usually a safe choice.  
+`min_length` - assembled contigs shorter than this value are discarded and not annotated.  
+`busco_set` - name of BUSCO lineage to be used when assessing assembly completeness. You can find the list of available lineages [here](https://busco.ezlab.org/list_of_lineages.html) - just copy paste the one relevant to your organism.  
+### Annotation
+`transcripts` - paths to all transcripts fasta files, separated by commas (including ref). These will be used as annotation evidence.  
+`proteins` - paths to all proteins fasta files, separated by commas (including ref). These will be used as annotation evidence.  
+`annotation_yml_template` - full path to the annotation configuration yaml.  
+`chunk_size` - novel sequences will be broken into chunks of this size (in bp) for parallel processing. Chunks should be much larger than the expected gene size, but not too large so efficient parallelization can be achieved.  
+### Annotation filtration  
+`min_protein` - proteins shorter than this value (in number of residues) will be discarded. Very short proteins are often a result of erroneous or partial prediction.  
 `similarity_threshold_proteins` - to avoid redundant proteins in the pan-genome, all novel proteins are clustered based on sequence similarity using [CD-HIT](http://weizhongli-lab.org/cd-hit/). The value is passed on to the `-c` option of CD-HIT and defined the sequence identity threshold for clustering.  
 ### gene loss detection  
 `HQ_min_cov` - the fraction of a gene (between 0 and 1) that's required to be covered by a HQ sample sequence in order for it to be considered present.  
