@@ -113,4 +113,12 @@ This page contains detailed descriptions of all parameters found in the pipeline
 `ppn` - processes per node. This is the maximal number of CPUs to be used by a single job. Set this value to the number of CPUs available on a single machine in your cluster (when using a HPC cluster).  
 `max_ram` - maximal RAM to be used by a single job. This should usually be in the range of Gbs, so values like `20g` or even `100g` are reasonable, depending on the available resources on cluster machines (when using a HPC cluster).  
 `max_jobs` - if running on a HPC cluster, this is the maximal number of jobs the pipeline may submit at a time. If running locally, this is the maximal number of processes the pipeline will use in parallel.  
-`cluster_wrapper` - same as the value for the `--cluster` parameter, when running on an HPC cluster (e.g. `python cluster_wrapper.py`.  
+`cluster_wrapper` - same as the value for the `--cluster` parameter, when running on an HPC cluster (e.g. `python cluster_wrapper.py`.
+# Annotation configuration
+**Do not** modify parameter values enclosed in <> (e.g. `input_genome: <INPUT_GENOME>`) as these will be automatically completed by Panoramic.  
+The relevant parameters are:  
+`mask_genome` - 0 or 1. Defines whether or not to perform repeat masking on genomic sequences using [EDTA](https://github.com/oushujun/EDTA).  
+`augustus_species` - if specified, Augustus will be used for ab-initio gene prediction. Augustus must be trained for a specific organism. However, pre-trained sets are available for some species. You can check to see if your organism is [on the list](http://augustus.gobics.de/binaries/README.TXT). If not, there are several tutorials about training Augustus, e.g [this one](https://vcru.wisc.edu/simonlab/bioinformatics/programs/augustus/docs/tutorial2015/training.html).  
+`glimmerhmm_species` - if specified, GlimmerHMM will be used for ab-initio gene prediction. However, there are only a few pre-trained data sets: arabidopsis, Celegans, human, rice, and zebrafish. Otherwise, you'll need to train the software yourself.  
+`snap_species` - if specified, SNAP will be used for ab-initio gene prediction. full path to the relevant SNAP .hmm file. A list of pre-trained species can be found [here](https://github.com/KorfLab/SNAP/tree/master/HMM). Otherwise you'll need to train SNAP yourself.  
+`ab-initio_weight`
