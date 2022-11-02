@@ -13,7 +13,7 @@ Next, download and prepare the relevant reference and HQ samples data. A script 
 $ cd data
 $ ./get_test_data.sh
 ```
-The next step is to configure the pipeline. The example shown here is for running the map-to-pan pipeline, but a de-novo example is also available.
+The next step is to configure the pipeline. The example shown here is for running the map-to-pan pipeline, but examples for de-novo and iterative assembly are also available.
 ```
 $ cd ../map_to_pan/
 ```
@@ -28,10 +28,11 @@ reference_proteins
 repeats_library
 transcripts
 proteins
+annotation_yml_template
 ```
 You must also set a value for the `ppn` parameter. If you are running on an HPC cluster, this is the maximum number of CPUs to be used on a single node (for multiprocess steps). If you are running locally, this is the maximum number of CPUs to be used on your local machine.  
-In addition, if you plan to use a HPC cluster, you also need to set appropriate values to the parameters in the `Environment` section - see details [here](https://github.com/MayroseLab/Panoramic/wiki/Details-about-configuration-parameters#environment-1). If needed, also set the value for the `maker_load` parameter according to your MAKER installation (details [here](https://github.com/MayroseLab/Panoramic/wiki/Details-about-configuration-parameters#annotation)).  
-We are now ready to run the pipeline. If you want to runs locally:
+In addition, if you plan to use a HPC cluster, you also need to set appropriate values to the parameters in the `Environment` section - see details [here](https://github.com/MayroseLab/Panoramic/wiki/Details-about-configuration-parameters#environment-1). An annotation configuration template file is available at `test/EVM_annotation_template.yml`. No need to modify it, just include a full path to it in the main configuration.  
+We are now ready to run the pipeline. If you want to run locally:
 ```
 $ snakefile="../../map_to_pan/PGC_map_to_pan.snakefile"
 # try a dry run first
