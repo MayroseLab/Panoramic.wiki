@@ -116,4 +116,3 @@ The main outputs of the pipelines are:
 * `<output dir>/all_samples/pan_genome/pan_proteome.fasta` - protein sequences for all reference and non-reference genes.
 * `<output dir>/all_samples/pan_genome/pan_PAV.tsv` - the gene presence/absence matrix, as a tab-separated-values (TSV) table.
 * `<output dir>/all_samples/stats/report.html/ipynb` - a statistical report about the constructed pan genome, in html and Jupyter notebook formats.
-edit
